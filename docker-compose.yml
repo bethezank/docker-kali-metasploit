@@ -1,0 +1,29 @@
+
+services:
+  kali:
+    image: ccharon/kali-desktop
+    container_name: kali
+    environment:
+      - VNC_PASSWORD=changeme
+    ports:
+      - "5901:5901"   # VNC
+      - "6080:6080"   # Web VNC
+    networks:
+      - pentest_net
+    depends_on:
+      - metasploitable2
+    tty: true
+    stdin_open: true
+
+  metasploitable2:
+    image: tleemcjr/metasploitable2
+    container_name: metasploitable2
+    networks:
+      - pentest_net
+    tty: true
+    stdin_open: true
+    command: tail -f /dev/null
+
+networks:
+  pentest_net:
+    driver: bridge
